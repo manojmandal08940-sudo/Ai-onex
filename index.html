@@ -1,0 +1,1535 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIONEX OS — Own Your Intelligence. Build Your Wealth Engine.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            surface: '#0C1222',
+            surfaceLight: '#121A2F',
+            cyanGlow: '#00F0FF',
+            electric: '#3B82F6',
+            sovereignGold: '#F59E0B',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060913;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Subtle futuristic grid pattern */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism panels */
+    .glass-card {
+      background: rgba(12, 18, 34, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-cyan {
+      background: linear-gradient(145deg, rgba(12, 18, 34, 0.85), rgba(0, 240, 255, 0.04));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.06);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(145deg, rgba(12, 18, 34, 0.88), rgba(245, 158, 11, 0.06));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.08);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #1E293B;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #00F0FF;
+      height: 16px;
+      width: 16px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+      border: 2px solid #060913;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      background-color: #F59E0B;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.85);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- 1. STICKY TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#060913]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-amber-500 p-[1.5px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full bg-[#060913] rounded-[10px] flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-wider text-lg bg-gradient-to-r from-cyan-400 via-blue-400 to-white bg-clip-text text-transparent">AIONEX</span>
+            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">OS v4.2</span>
+          </div>
+          <p class="text-[10px] text-slate-400 tracking-widest uppercase hidden sm:block">Sovereign Wealth & AI Core</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#architecture" class="hover:text-cyan-400 transition-colors">Architecture</a>
+        <a href="#ownership-engine" class="hover:text-amber-400 transition-colors">Ownership Engine</a>
+        <a href="#live-console" class="hover:text-cyan-400 transition-colors">Live OS Console</a>
+        <a href="#pricing" class="hover:text-cyan-400 transition-colors">Pricing (INR)</a>
+        <a href="#saas-blueprint" class="hover:text-amber-400 transition-colors">SaaS Blueprint</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        <div id="active-plan-badge" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Tier: <strong id="current-tier-label" class="text-cyan-400">Explorer</strong></span>
+        </div>
+        <a href="#live-console" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center gap-2">
+          <i data-lucide="terminal" class="w-4 h-4"></i>
+          <span>Launch OS Console</span>
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#080D1B] px-4 py-4 space-y-2">
+      <a href="#architecture" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400">11-Module Architecture</a>
+      <a href="#ownership-engine" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-amber-400">Ownership vs. Renting Time</a>
+      <a href="#live-console" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400">Live OS Command Console</a>
+      <a href="#pricing" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-cyan-400">SaaS Pricing (INR + UPI)</a>
+      <a href="#saas-blueprint" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-amber-400">SaaS Business Blueprint</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+    <!-- Ambient Glow Orbs -->
+    <div class="absolute top-10 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- Philosophy Pill -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass-card-gold mb-6">
+          <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
+          <span class="text-xs sm:text-sm font-semibold tracking-wide text-amber-300">OWNERSHIP CREATES POWER</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-xs font-mono text-cyan-300">11-MODULE SOVEREIGN AI OS</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-6">
+          <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-200 bg-clip-text text-transparent">AIONEX OS</span>
+          <span class="block text-white mt-2">Own Your Intelligence.</span>
+          <span class="block bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent mt-1">Build Your Sovereign System.</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-8">
+          Stop renting your hours to third-party platforms. Unify <strong class="text-cyan-300">11 modular AI, Digital Twin, Health, and Blockchain engines</strong> into a single personal & enterprise operating system—turning daily execution into <strong class="text-amber-400">compounding IP, equity, and autonomous wealth</strong>.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="#architecture" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl shadow-cyan-500/20 transition-all flex items-center justify-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+            <span>Explore 11-Module OS</span>
+          </a>
+          <a href="#ownership-engine" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card-gold hover:bg-amber-500/10 text-amber-300 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+            <i data-lucide="trending-up" class="w-5 h-5 text-amber-400"></i>
+            <span>Simulate Equity vs. Time</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive System Status Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 border border-cyan-500/20 shadow-2xl max-w-5xl mx-auto">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-300">AIONEX OS KERNEL TELEMETRY // LIVE NODE</span>
+          </div>
+          <button onclick="pulseTelemetry()" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Sync Kernel</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Status 1 -->
+          <div class="p-3.5 rounded-xl bg-[#080D1B] border border-white/5">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Active Modules</span>
+              <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+            <div class="font-mono text-lg sm:text-xl font-bold text-cyan-400" id="hero-modules-count">11 / 11 ONLINE</div>
+            <div class="text-[11px] text-emerald-400 mt-0.5">0.42ms inter-module latency</div>
+          </div>
+
+          <!-- Status 2 -->
+          <div class="p-3.5 rounded-xl bg-[#080D1B] border border-white/5">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Privacy Vault</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-blue-400"></i>
+            </div>
+            <div class="font-mono text-lg sm:text-xl font-bold text-white">ZK-ENCRYPTED</div>
+            <div class="text-[11px] text-blue-400 mt-0.5">100% User-Owned Keys</div>
+          </div>
+
+          <!-- Status 3 -->
+          <div class="p-3.5 rounded-xl bg-[#080D1B] border border-white/5">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Digital Twin</span>
+              <i data-lucide="user-check" class="w-4 h-4 text-cyan-400"></i>
+            </div>
+            <div class="font-mono text-lg sm:text-xl font-bold text-cyan-300" id="hero-twin-sync">99.4% SYNCED</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Health + Knowledge Graph</div>
+          </div>
+
+          <!-- Status 4 -->
+          <div class="p-3.5 rounded-xl bg-[#080D1B] border border-amber-500/20">
+            <div class="flex items-center justify-between text-xs text-amber-300/80 mb-1">
+              <span>Ownership Equity Score</span>
+              <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+            </div>
+            <div class="font-mono text-lg sm:text-xl font-bold text-amber-400" id="hero-equity-score">842 / 1000</div>
+            <div class="text-[11px] text-amber-300/80 mt-0.5">High System Leverage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE AIONEX OS ARCHITECTURE EXPLORER (11 MODULES IN 4 UNIFIED LAYERS) -->
+  <section id="architecture" class="py-20 border-t border-white/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 font-mono text-xs mb-3">
+            <i data-lucide="network" class="w-3.5 h-3.5"></i>
+            <span>SYSTEM TOPOLOGY // 4 UNIFIED LAYERS</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">AIONEX OS 11-Module Architecture</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Click any module across the 4 architectural layers to inspect its data flow pipeline, connected dependencies, API endpoints, and trigger a live simulated execution.
+          </p>
+        </div>
+
+        <!-- Layer Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="layer-filters">
+          <button onclick="filterLayer('all')" data-layer="all" class="layer-filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition">All 11 Modules</button>
+          <button onclick="filterLayer('core')" data-layer="core" class="layer-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">1. Core Intelligence</button>
+          <button onclick="filterLayer('domain')" data-layer="domain" class="layer-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">2. Personalization</button>
+          <button onclick="filterLayer('trust')" data-layer="trust" class="layer-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">3. Sovereign Trust</button>
+          <button onclick="filterLayer('growth')" data-layer="growth" class="layer-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition">4. Telemetry</button>
+        </div>
+      </div>
+
+      <!-- Explorer Grid: Left 4 Layers (7 cols) + Right Live Inspector (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: 4 Layers & 11 Modules -->
+        <div class="lg:col-span-7 space-y-5" id="architecture-layers-container">
+          <!-- Populated dynamically via JS for clean state & active selection highlights -->
+        </div>
+
+        <!-- Right: Interactive Module Inspector Panel -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div id="module-inspector" class="glass-card-cyan rounded-2xl p-6 transition-all">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. OWNERSHIP VS. RENTING TIME INTERACTIVE WEALTH & SYSTEM CALCULATOR -->
+  <section id="ownership-engine" class="py-20 border-t border-white/10 bg-[#080D1B]/70 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs mb-3">
+          <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+          <span>ELITE WEALTH PHILOSOPHY // ASSET ENGINE</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+          Rent Time vs. <span class="text-amber-400">Own Equity & AI Systems</span>
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          "Own more. Depend less." Model how shifting hours from linear labor into AIONEX OS automated workflows and proprietary IP compounds your 5-year net asset value.
+        </p>
+      </div>
+
+      <!-- Contrast Banner -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500/70">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-rose-400 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4"></i> RENT TIME (Linear Trap)
+            </span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-300">0% Asset Equity</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">Trading hours for capped income. When you stop working, cashflow stops. Zero reusable IP or system leverage.</p>
+        </div>
+
+        <div class="glass-card-gold rounded-2xl p-5 border-l-4 border-l-amber-400">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-amber-400 flex items-center gap-2">
+              <i data-lucide="gem" class="w-4 h-4"></i> OWN EQUITY (AIONEX Leverage)
+            </span>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Compounding IP</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">Building autonomous AI agents, Digital Twins, and SaaS/IP assets that operate 24/7—generating unlimited upside and time freedom.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator Card -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Sliders Column (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-2">
+                <span class="text-slate-300">Monthly Hours Invested</span>
+                <span class="font-mono font-bold text-cyan-400" id="val-hours">120 hrs/mo</span>
+              </div>
+              <input type="range" id="slider-hours" min="20" max="240" step="10" value="120" class="w-full" oninput="calculateOwnership()" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>20 hrs (Part-time)</span>
+                <span>240 hrs (Full Founder)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-2">
+                <span class="text-slate-300">AIONEX AI Automation Leverage</span>
+                <span class="font-mono font-bold text-cyan-400" id="val-leverage">65%</span>
+              </div>
+              <input type="range" id="slider-leverage" min="10" max="95" step="5" value="65" class="w-full" oninput="calculateOwnership()" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>10% Manual</span>
+                <span>95% Autonomous OS</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-medium mb-2">
+                <span class="text-slate-300">Digital Assets / IP Systems Built</span>
+                <span class="font-mono font-bold text-amber-400" id="val-assets">6 Assets</span>
+              </div>
+              <input type="range" id="slider-assets" min="1" max="20" step="1" value="6" class="w-full gold-slider" oninput="calculateOwnership()" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>1 Micro-SaaS</span>
+                <span>20 Sovereign Assets</span>
+              </div>
+            </div>
+
+            <!-- 8 Pillars Quick Tags -->
+            <div class="pt-3 border-t border-white/10">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Active Wealth Pillars Engaged:</p>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px]">Owner Mindset</span>
+                <span class="px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[11px]">System Business</span>
+                <span class="px-2 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px]">IP Ownership</span>
+                <span class="px-2 py-1 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-300 text-[11px]">Long-Term Equity</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Metrics & Live Comparison Chart (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- 3 KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-[#060913] border border-amber-500/30">
+                <div class="text-xs text-slate-400 mb-1">5-Yr Sovereign Asset Value</div>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-amber-400" id="out-equity-value">₹1.48 Cr</div>
+                <div class="text-[11px] text-emerald-400 mt-1" id="out-multiplier">+4.6x vs. Renting Time</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#060913] border border-cyan-500/25">
+                <div class="text-xs text-slate-400 mb-1">Time Freedom Reclaimed</div>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-cyan-400" id="out-hours-saved">936 hrs/yr</div>
+                <div class="text-[11px] text-slate-400 mt-1">Executed by Digital Twin</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#060913] border border-blue-500/25">
+                <div class="text-xs text-slate-400 mb-1">Equity Ownership Score</div>
+                <div class="font-mono text-xl sm:text-2xl font-extrabold text-white" id="out-score">842 / 1000</div>
+                <div class="text-[11px] text-amber-300 mt-1" id="out-tier-rank">Sovereign Architect</div>
+              </div>
+            </div>
+
+            <!-- Interactive 5-Year Trajectory Visual Chart -->
+            <div class="p-5 rounded-xl bg-[#060913] border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-mono uppercase tracking-wider text-slate-300">5-Year Compounding Trajectory (INR)</span>
+                <div class="flex items-center gap-4 text-xs">
+                  <span class="flex items-center gap-1.5 text-amber-400">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span> Own Equity (AIONEX)
+                  </span>
+                  <span class="flex items-center gap-1.5 text-slate-400">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-slate-600"></span> Rent Time (Linear)
+                  </span>
+                </div>
+              </div>
+
+              <!-- 5-Year Bar Chart Container -->
+              <div id="wealth-chart-bars" class="grid grid-cols-5 gap-3 sm:gap-5 items-end h-44 pt-4 border-b border-white/10">
+                <!-- Rendered via JS -->
+              </div>
+              <div class="grid grid-cols-5 gap-3 sm:gap-5 text-center text-[11px] font-mono text-slate-400 mt-2">
+                <span>Year 1</span>
+                <span>Year 2</span>
+                <span>Year 3</span>
+                <span>Year 4</span>
+                <span>Year 5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE AIONEX OS LIVE COMMAND & AI COPILOT SANDBOX -->
+  <section id="live-console" class="py-20 border-t border-white/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 font-mono text-xs mb-3">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            <span>INTERACTIVE SANDBOX // CROSS-MODULE ORCHESTRATOR</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">AIONEX OS Live Command Console</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Dispatch cross-module directives to your AI Brain. Watch real-time telemetry trace execution across your Digital Twin, Privacy Vault, Blockchain Layer, and Analytics Hub.
+          </p>
+        </div>
+
+        <button onclick="clearConsole()" class="self-start md:self-auto px-3.5 py-2 rounded-xl glass-card hover:bg-white/10 text-xs font-mono text-slate-300 flex items-center gap-1.5 transition">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>Clear Buffer</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Preset Commands & Custom Prompt Input (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+              <span>One-Click Sovereign Directives</span>
+            </h3>
+            <div class="space-y-2.5">
+              <button onclick="runPresetCommand('twin-health')" class="w-full text-left p-3.5 rounded-xl bg-[#080D1B] hover:bg-cyan-500/10 border border-white/10 hover:border-cyan-500/40 transition group">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-sm text-cyan-300 group-hover:text-cyan-200">Sync Digital Twin & Health Intelligence</span>
+                  <i data-lucide="play" class="w-4 h-4 text-cyan-400"></i>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Aligns biometric recovery telemetry with daily high-leverage cognitive sprint schedule.</p>
+              </button>
+
+              <button onclick="runPresetCommand('vault-audit')" class="w-full text-left p-3.5 rounded-xl bg-[#080D1B] hover:bg-blue-500/10 border border-white/10 hover:border-blue-500/40 transition group">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-sm text-blue-300 group-hover:text-blue-200">Audit Privacy Vault & Blockchain Proof</span>
+                  <i data-lucide="play" class="w-4 h-4 text-blue-400"></i>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Verifies zero-knowledge encryption keys and anchors IP ownership hash on-chain.</p>
+              </button>
+
+              <button onclick="runPresetCommand('saas-forecast')" class="w-full text-left p-3.5 rounded-xl bg-[#080D1B] hover:bg-amber-500/10 border border-white/10 hover:border-amber-500/40 transition group">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-sm text-amber-300 group-hover:text-amber-200">Generate SaaS Asset & Equity Forecast</span>
+                  <i data-lucide="play" class="w-4 h-4 text-amber-400"></i>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Queries Knowledge Graph + Analytics Hub to project 12-month ARR & IP valuation.</p>
+              </button>
+            </div>
+
+            <!-- Custom Command Input -->
+            <form onsubmit="handleCustomCommand(event)" class="mt-5 pt-4 border-t border-white/10">
+              <label for="custom-cmd-input" class="block text-xs font-mono text-slate-400 mb-2">CUSTOM AI BRAIN DIRECTIVE:</label>
+              <div class="flex gap-2">
+                <input
+                  id="custom-cmd-input"
+                  type="text"
+                  placeholder="e.g., Deploy automated micro-SaaS agent..."
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#060913] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                />
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition flex items-center gap-1.5">
+                  <span>Run</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Terminal Output & Structured Result (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-[#04070F] border border-cyan-500/25 shadow-2xl overflow-hidden flex flex-col h-full min-h-[420px]">
+            <!-- Terminal Header -->
+            <div class="px-4 py-3 bg-[#0A1020] border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-xs text-slate-400">aionex@sovereign-kernel:~</span>
+              </div>
+              <span id="console-status-pill" class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">READY</span>
+            </div>
+
+            <!-- Telemetry Stream Log -->
+            <div id="console-logs" class="p-4 sm:p-5 font-mono text-xs space-y-2 overflow-y-auto max-h-60 flex-1 text-slate-300">
+              <div class="text-cyan-400">[00:00:01] AIONEX OS Kernel v4.2 initialized. All 11 modules mounted.</div>
+              <div class="text-slate-400">[00:00:02] Security Gateway: Zero-Trust perimeter active. Privacy Vault unlocked locally.</div>
+              <div class="text-amber-400">[00:00:03] Ownership Engine ready. Select a directive on the left or enter a custom prompt.</div>
+            </div>
+
+            <!-- Structured Output Card -->
+            <div id="console-structured-output" class="p-4 sm:p-5 bg-[#080E1E] border-t border-white/10">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Structured Synthesis Payload</span>
+                <span class="text-[11px] font-mono text-slate-500" id="output-modules-used">Modules: AI Brain + Knowledge Graph</span>
+              </div>
+              <div id="output-summary-box" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Awaiting directive execution. Your Digital Twin and Analytics Hub are standing by to synthesize actionable intelligence.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SAAS BUSINESS MODEL & TIERED PRICING (INR + UPI READY) -->
+  <section id="pricing" class="py-20 border-t border-white/10 bg-[#080D1B]/70 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 font-mono text-xs mb-3">
+          <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
+          <span>INDIAN SAAS PRICING // INSTANT UPI & GST READY</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Invest in Ownership, Not Subscriptions That Trap You</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Start free, scale into full 11-module sovereignty, or deploy AIONEX OS as a white-label SaaS engine for your enterprise.
+        </p>
+
+        <!-- Billing Cycle Toggle -->
+        <div class="inline-flex items-center gap-2 p-1.5 rounded-xl glass-card mt-6">
+          <button id="bill-monthly-btn" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition">Monthly Billing</button>
+          <button id="bill-annual-btn" onclick="setBillingCycle('annual')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+            Annual <span class="text-amber-400 ml-1">(Save 20%)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Pricing Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Tier 1: Explorer -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-lg font-bold text-white">Explorer</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">STARTER</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mb-6">Experience core AIONEX intelligence and map your first knowledge nodes.</p>
+            <div class="mb-6">
+              <span class="text-4xl font-black text-white font-mono">₹0</span>
+              <span class="text-slate-400 text-sm">/month</span>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-300 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span><strong>Core AI Brain</strong> & LLM Engine (500 prompts/mo)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span><strong>Basic Knowledge Graph</strong> (Up to 1,000 nodes)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span><strong>Limited Analytics Hub</strong> & Ownership Score</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-slate-500">
+                <i data-lucide="minus-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span>Digital Twin & Health Intelligence locked</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openCheckoutModal('Explorer', 0)" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition">
+            Activate Free OS Node
+          </button>
+        </div>
+
+        <!-- Tier 2: Sovereign Builder (Popular / Highlighted) -->
+        <div class="glass-card-gold rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative shadow-2xl">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-extrabold text-[11px] tracking-wider uppercase shadow-lg">
+            Most Popular • Full Ownership
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 mt-1">
+              <span class="text-xl font-extrabold text-amber-300">Sovereign Builder</span>
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono text-xs">11/11 MODULES</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6">Complete 11-module personal & creator OS to automate work and own 100% of your IP.</p>
+            <div class="mb-6">
+              <span id="price-pro" class="text-4xl font-black text-white font-mono">₹1,999</span>
+              <span class="text-slate-400 text-sm">/month</span>
+              <div id="price-pro-note" class="text-[11px] text-amber-400 mt-1">Billed monthly • Instant UPI activation</div>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span><strong>Full 11-Module AIONEX OS</strong> unlocked</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span><strong>Digital Twin + Personality Engine</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span><strong>Health Intelligence</strong> biometric optimization</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span><strong>ZK Privacy Vault + Blockchain IP Proofs</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span>100% Commercial IP & Asset Export Rights</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openCheckoutModal('Sovereign Builder', currentBilling === 'monthly' ? 1999 : 1599)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span>Upgrade via UPI / Card</span>
+          </button>
+        </div>
+
+        <!-- Tier 3: Equity Partner -->
+        <div class="glass-card-cyan rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-lg font-bold text-cyan-300">Equity Partner</span>
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-xs">ENTERPRISE</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6">White-label multi-tenant SaaS infrastructure for agencies, founders, and funds.</p>
+            <div class="mb-6">
+              <span id="price-ent" class="text-4xl font-black text-white font-mono">₹9,999</span>
+              <span class="text-slate-400 text-sm">/month</span>
+              <div id="price-ent-note" class="text-[11px] text-cyan-400 mt-1">Billed monthly • GST Invoice included</div>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span><strong>Dedicated Blockchain Layer</strong> & Custom Smart Contracts</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span><strong>White-Label Multi-Tenant SaaS</strong> (Up to 50 seats)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span><strong>Full REST/GraphQL API</strong> & Custom LLM Fine-tuning</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
+                <span>Real-Time Enterprise Analytics Hub & SLA Support</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openCheckoutModal('Equity Partner', currentBilling === 'monthly' ? 9999 : 7999)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
+            <i data-lucide="building-2" class="w-4 h-4"></i>
+            <span>Deploy Enterprise Cluster</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SAAS BUSINESS BLUEPRINT & REVENUE ENGINE BREAKDOWN -->
+  <section id="saas-blueprint" class="py-20 border-t border-white/10 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs mb-3">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          <span>INVESTOR & FOUNDER ARCHITECTURE // SAAS MOAT</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">AIONEX OS SaaS Business Blueprint</h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Engineered as a high-margin, defensible vertical-plus-horizontal Operating System that turns solo founders and enterprises into equity-compounding machines.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Pillar 1: Target Audience -->
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-cyan-400">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-400 mb-4">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">1. Target ICP & Segments</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Built for Indian & global solopreneurs, AI agency founders, executives, and wealth builders escaping the service-hour trap.
+          </p>
+          <div class="space-y-1.5 text-xs font-mono text-cyan-300">
+            <div>• Solo Founders & Creators</div>
+            <div>• Digital Agencies & Studios</div>
+            <div>• Family Offices & Funds</div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Unit Economics -->
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-amber-400">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400 mb-4">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">2. SaaS Unit Economics</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Hybrid inference routing (local Deep Learning + routed LLMs) preserves an industry-leading 84% gross margin across INR tiers.
+          </p>
+          <div class="space-y-1.5 text-xs font-mono text-amber-300">
+            <div>• Gross Margin: ~84.5%</div>
+            <div>• LTV : CAC Ratio: 6.4x</div>
+            <div>• Net Dollar Retention: 128%</div>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Retention Flywheel -->
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-blue-400">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-400 mb-4">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">3. Compounding Flywheel</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Every workflow executed enriches the user's Knowledge Graph and Digital Twin—making switching away exponentially costly.
+          </p>
+          <div class="space-y-1.5 text-xs font-mono text-blue-300">
+            <div>• Daily Biometric + Task Sync</div>
+            <div>• Personalized Twin Memory</div>
+            <div>• Automated Asset Royalties</div>
+          </div>
+        </div>
+
+        <!-- Pillar 4: IP & Equity Moat -->
+        <div class="glass-card rounded-2xl p-6 border-t-2 border-t-emerald-400">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 mb-4">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-2">4. Sovereign IP Moat</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+            Unlike Big Tech AI that trains on user data, AIONEX locks intelligence inside a ZK Privacy Vault with on-chain IP timestamps.
+          </p>
+          <div class="space-y-1.5 text-xs font-mono text-emerald-300">
+            <div>• Zero-Knowledge Data Vault</div>
+            <div>• Immutable IP Provenance</div>
+            <div>• Exportable Sovereign Models</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-12 bg-[#04070F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+          <i data-lucide="cpu" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <span class="font-bold text-white tracking-wider">AIONEX OS</span>
+          <p class="text-xs text-slate-500">Ownership Creates Power • Own Systems, Not Hours.</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-500 font-mono text-center sm:text-right">
+        <div>11-Module Unified Intelligence Architecture • INR & UPI Enabled</div>
+        <div class="mt-1 text-slate-600">© 2026 AIONEX Sovereign Systems. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE CHECKOUT / UPI PAYMENT MODAL -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-card-cyan rounded-2xl max-w-md w-full p-6 relative border border-cyan-500/30 shadow-2xl">
+      <button onclick="closeCheckoutModal()" aria-label="Close Modal" class="absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-xs font-mono text-cyan-400 mb-2">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>
+        <span>AIONEX INSTANT PROVISIONING // UPI & INR</span>
+      </div>
+      <h3 class="text-xl font-extrabold text-white" id="modal-plan-title">Activate Sovereign Builder</h3>
+      <p class="text-xs text-slate-400 mt-1" id="modal-plan-subtitle">Instant 11-module OS kernel unlock with 100% IP ownership.</p>
+
+      <!-- Amount Box -->
+      <div class="my-5 p-4 rounded-xl bg-[#060913] border border-white/10 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-400">Total Payable (Incl. 18% GST)</div>
+          <div class="font-mono text-2xl font-black text-amber-400" id="modal-plan-price">₹1,999</div>
+        </div>
+        <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs">UPI ZERO-FEE</span>
+      </div>
+
+      <!-- UPI QR & ID Section -->
+      <div id="upi-payment-section" class="space-y-4">
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center gap-4">
+          <!-- Crisp Inline SVG QR Code Preview -->
+          <div class="w-24 h-24 rounded-xl bg-white p-2 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full fill-slate-950">
+              <rect x="10" y="10" width="25" height="25" rx="3"/>
+              <rect x="15" y="15" width="15" height="15" fill="white"/>
+              <rect x="18" y="18" width="9" height="9"/>
+              <rect x="65" y="10" width="25" height="25" rx="3"/>
+              <rect x="70" y="15" width="15" height="15" fill="white"/>
+              <rect x="73" y="18" width="9" height="9"/>
+              <rect x="10" y="65" width="25" height="25" rx="3"/>
+              <rect x="15" y="70" width="15" height="15" fill="white"/>
+              <rect x="18" y="73" width="9" height="9"/>
+              <rect x="42" y="12" width="6" height="6"/>
+              <rect x="52" y="20" width="6" height="12"/>
+              <rect x="42" y="42" width="16" height="16" rx="2" fill="#0284C7"/>
+              <rect x="14" y="44" width="12" height="6"/>
+              <rect x="66" y="44" width="10" height="10"/>
+              <rect x="80" y="56" width="10" height="10"/>
+              <rect x="44" y="68" width="10" height="10"/>
+              <rect x="62" y="74" width="16" height="14"/>
+              <rect x="82" y="80" width="8" height="10"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-bold text-white mb-1">Scan via Any UPI App</div>
+            <p class="text-[11px] text-slate-400 mb-2">GPay, PhonePe, Paytm, BHIM, CRED</p>
+            <div class="flex items-center gap-1.5">
+              <code id="upi-id-text" class="px-2 py-1 rounded bg-[#060913] border border-white/10 text-[11px] font-mono text-cyan-300 truncate">aionex.os@okicici</code>
+              <button onclick="copyUpiId()" class="px-2 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-[11px] font-semibold">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="payer-upi-input" class="block text-xs font-mono text-slate-400 mb-1.5">OR ENTER YOUR UPI ID FOR COLLECT REQUEST:</label>
+          <input id="payer-upi-input" type="text" placeholder="yourname@okaxis" class="w-full px-3.5 py-2.5 rounded-xl bg-[#060913] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+        </div>
+      </div>
+
+      <button onclick="confirmPlanActivation()" class="mt-6 w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition flex items-center justify-center gap-2">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        <span id="modal-confirm-btn-text">Simulate Instant Payment & Activate</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA: AIONEX OS 11 MODULES ORGANIZED INTO 4 UNIFIED ARCHITECTURAL LAYERS
+    // =========================================================================
+    const AIONEX_MODULES = [
+      // Layer 1: Core Intelligence
+      {
+        id: 'ai-brain',
+        name: 'AI Brain',
+        layer: 'core',
+        layerLabel: 'Layer 1: Core Intelligence',
+        icon: 'brain-circuit',
+        accent: 'cyan',
+        tagline: 'Central cognitive router & autonomous goal orchestrator.',
+        role: 'Decomposes high-level user objectives into multi-step execution graphs, allocating tasks across specialized models and verifying outputs before action.',
+        connections: ['LLM Engine', 'Knowledge Graph', 'Digital Twin', 'Security Gateway'],
+        endpoint: 'POST /v4/kernel/brain/orchestrate',
+        latency: '14ms',
+        equityImpact: 'Automates 70% of executive decision routing.'
+      },
+      {
+        id: 'llm-engine',
+        name: 'LLM Engine',
+        layer: 'core',
+        layerLabel: 'Layer 1: Core Intelligence',
+        icon: 'message-square-code',
+        accent: 'cyan',
+        tagline: 'Multi-model reasoning, synthesis, and code generation core.',
+        role: 'Dynamically routes prompts between ultra-fast local models and frontier reasoning engines with deterministic JSON schema enforcement.',
+        connections: ['AI Brain', 'Personality Engine', 'Knowledge Graph'],
+        endpoint: 'POST /v4/intelligence/llm/synthesize',
+        latency: '110ms',
+        equityImpact: 'Generates proprietary SaaS code, copy, and IP assets on demand.'
+      },
+      {
+        id: 'deep-learning',
+        name: 'Deep Learning',
+        layer: 'core',
+        layerLabel: 'Layer 1: Core Intelligence',
+        icon: 'cpu',
+        accent: 'cyan',
+        tagline: 'Multimodal perception, forecasting, and pattern recognition.',
+        role: 'Processes continuous time-series signals—from biometric streams to financial market indicators—detecting non-linear anomalies early.',
+        connections: ['Health Intelligence', 'Analytics Hub', 'AI Brain'],
+        endpoint: 'POST /v4/intelligence/dl/infer',
+        latency: '22ms',
+        equityImpact: 'Powers predictive revenue & churn forecasting.'
+      },
+      {
+        id: 'knowledge-graph',
+        name: 'Knowledge Graph',
+        layer: 'core',
+        layerLabel: 'Layer 1: Core Intelligence',
+        icon: 'share-2',
+        accent: 'cyan',
+        tagline: 'Sovereign semantic memory & relational IP vault.',
+        role: 'Connects every document, decision, contact, and codebase into an evolving temporal graph owned exclusively by your node.',
+        connections: ['AI Brain', 'LLM Engine', 'Digital Twin', 'Privacy Vault'],
+        endpoint: 'QUERY /v4/memory/graph/traverse',
+        latency: '8ms',
+        equityImpact: 'Compounds institutional memory into defensible IP.'
+      },
+
+      // Layer 2: Personalization & Domain
+      {
+        id: 'personality-engine',
+        name: 'Personality Engine',
+        layer: 'domain',
+        layerLabel: 'Layer 2: Personalization & Domain',
+        icon: 'sparkles',
+        accent: 'blue',
+        tagline: 'Dynamic voice, tone, and cognitive style alignment.',
+        role: 'Calibrates communication cadence, risk tolerance, and strategic framing so every AI-generated asset reflects your authentic founder voice.',
+        connections: ['LLM Engine', 'Digital Twin'],
+        endpoint: 'GET /v4/domain/personality/profile',
+        latency: '6ms',
+        equityImpact: 'Scales authentic founder brand across all channels.'
+      },
+      {
+        id: 'digital-twin',
+        name: 'Digital Twin',
+        layer: 'domain',
+        layerLabel: 'Layer 2: Personalization & Domain',
+        icon: 'user-check',
+        accent: 'blue',
+        tagline: 'Autonomous simulation & execution replica of the user.',
+        role: 'Simulates decisions, negotiates routine workflows, and executes daily operational sprints in parallel while you focus on high-leverage ownership.',
+        connections: ['AI Brain', 'Knowledge Graph', 'Personality Engine', 'Health Intelligence'],
+        endpoint: 'POST /v4/domain/twin/simulate',
+        latency: '34ms',
+        equityImpact: 'Reclaims 18+ hours/week of founder bandwidth.'
+      },
+      {
+        id: 'health-intelligence',
+        name: 'Health Intelligence',
+        layer: 'domain',
+        layerLabel: 'Layer 2: Personalization & Domain',
+        icon: 'activity',
+        accent: 'blue',
+        tagline: 'Biometric energy optimization & longevity telemetry.',
+        role: 'Integrates sleep, HRV, and metabolic readiness to schedule deep creative work during peak cognitive windows and prevent burnout.',
+        connections: ['Deep Learning', 'Digital Twin', 'Privacy Vault'],
+        endpoint: 'STREAM /v4/domain/health/biometrics',
+        latency: '19ms',
+        equityImpact: 'Protects the #1 asset: founder cognitive stamina.'
+      },
+
+      // Layer 3: Sovereign Trust & Security
+      {
+        id: 'blockchain-layer',
+        name: 'Blockchain Layer',
+        layer: 'trust',
+        layerLabel: 'Layer 3: Sovereign Trust & Security',
+        icon: 'blocks',
+        accent: 'amber',
+        tagline: 'Immutable IP provenance, smart licensing & royalty ledger.',
+        role: 'Anchors cryptographic hashes of your generated code, research, and digital assets on-chain—proving timestamped authorship and ownership.',
+        connections: ['Privacy Vault', 'Security Gateway', 'Analytics Hub'],
+        endpoint: 'POST /v4/trust/chain/anchor-ip',
+        latency: '410ms',
+        equityImpact: 'Verifiable on-chain proof of IP & equity ownership.'
+      },
+      {
+        id: 'privacy-vault',
+        name: 'Privacy Vault',
+        layer: 'trust',
+        layerLabel: 'Layer 3: Sovereign Trust & Security',
+        icon: 'vault',
+        accent: 'amber',
+        tagline: 'Zero-knowledge encrypted storage for personal & IP data.',
+        role: 'Ensures sensitive health, financial, and proprietary business weights remain encrypted with user-held keys—never leaked to public training sets.',
+        connections: ['Knowledge Graph', 'Health Intelligence', 'Security Gateway', 'Blockchain Layer'],
+        endpoint: 'POST /v4/trust/vault/seal',
+        latency: '5ms',
+        equityImpact: '100% data sovereignty—zero platform lock-in.'
+      },
+      {
+        id: 'security-gateway',
+        name: 'Security Gateway',
+        layer: 'trust',
+        layerLabel: 'Layer 3: Sovereign Trust & Security',
+        icon: 'shield-alert',
+        accent: 'amber',
+        tagline: 'Zero-trust perimeter, policy guardrails & anomaly defense.',
+        role: 'Inspects every inbound/outbound API call, enforces role-based access control, and blocks prompt injections or unauthorized exfiltration.',
+        connections: ['AI Brain', 'Privacy Vault', 'Blockchain Layer'],
+        endpoint: 'VERIFY /v4/trust/gateway/inspect',
+        latency: '3ms',
+        equityImpact: 'Enterprise-grade SOC2/ISO compliance out of the box.'
+      },
+
+      // Layer 4: Telemetry & Growth
+      {
+        id: 'analytics-hub',
+        name: 'Analytics Hub',
+        layer: 'growth',
+        layerLabel: 'Layer 4: Telemetry & Growth',
+        icon: 'line-chart',
+        accent: 'emerald',
+        tagline: 'Real-time ROI, time-freedom, and SaaS equity intelligence.',
+        role: 'Aggregates system throughput, automation hours saved, ARR velocity, and IP valuation into a single executive command dashboard.',
+        connections: ['Deep Learning', 'Blockchain Layer', 'AI Brain'],
+        endpoint: 'GET /v4/growth/analytics/equity-pulse',
+        latency: '12ms',
+        equityImpact: 'Measures compounding equity & time leverage daily.'
+      }
+    ];
+
+    const LAYERS_META = [
+      { id: 'core', title: 'Layer 1: Core Intelligence', badge: '4 Modules', color: 'cyan' },
+      { id: 'domain', title: 'Layer 2: Personalization & Domain', badge: '3 Modules', color: 'blue' },
+      { id: 'trust', title: 'Layer 3: Sovereign Trust & Security', badge: '3 Modules', color: 'amber' },
+      { id: 'growth', title: 'Layer 4: Telemetry & Growth', badge: '1 Module', color: 'emerald' }
+    ];
+
+    let selectedModuleId = 'ai-brain';
+    let activeLayerFilter = 'all';
+    let currentBilling = 'monthly';
+    let selectedModalPlan = { name: 'Sovereign Builder', price: 1999 };
+
+    // =========================================================================
+    // 2. ARCHITECTURE EXPLORER RENDERING & INTERACTION
+    // =========================================================================
+    function renderArchitecture() {
+      const container = document.getElementById('architecture-layers-container');
+      container.innerHTML = '';
+
+      const filteredLayers = activeLayerFilter === 'all'
+        ? LAYERS_META
+        : LAYERS_META.filter(l => l.id === activeLayerFilter);
+
+      filteredLayers.forEach(layer => {
+        const modulesInLayer = AIONEX_MODULES.filter(m => m.layer === layer.id);
+
+        const layerCard = document.createElement('div');
+        layerCard.className = 'glass-card rounded-2xl p-5 border border-white/10';
+
+        const badgeColors = {
+          cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+          blue: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+          amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+        };
+
+        let modulesHTML = modulesInLayer.map(mod => {
+          const isSelected = mod.id === selectedModuleId;
+          const activeRing = isSelected
+            ? 'border-cyan-400 bg-cyan-500/15 shadow-lg shadow-cyan-500/15'
+            : 'border-white/10 bg-[#080D1B] hover:border-white/25 hover:bg-[#0D152B]';
+
+          return `
+            <button
+              onclick="selectModule('${mod.id}')"
+              class="text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${activeRing}"
+            >
+              <div class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5 text-${mod.accent}-400">
+                <i data-lucide="${mod.icon}" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-white truncate">${mod.name}</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 line-clamp-1 mt-0.5">${mod.tagline}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        layerCard.innerHTML = `
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="font-bold text-sm sm:text-base text-white">${layer.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-md border text-[11px] font-mono ${badgeColors[layer.color]}">${layer.badge}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${modulesHTML}
+          </div>
+        `;
+
+        container.appendChild(layerCard);
+      });
+
+      renderModuleInspector();
+      lucide.createIcons();
+    }
+
+    function selectModule(moduleId) {
+      selectedModuleId = moduleId;
+      renderArchitecture();
+    }
+
+    function filterLayer(layerId) {
+      activeLayerFilter = layerId;
+      document.querySelectorAll('.layer-filter-btn').forEach(btn => {
+        if (btn.dataset.layer === layerId) {
+          btn.className = 'layer-filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 transition';
+        } else {
+          btn.className = 'layer-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold glass-card text-slate-300 hover:text-white transition';
+        }
+      });
+      renderArchitecture();
+    }
+
+    function renderModuleInspector() {
+      const mod = AIONEX_MODULES.find(m => m.id === selectedModuleId) || AIONEX_MODULES[0];
+      const inspector = document.getElementById('module-inspector');
+
+      const connectionPills = mod.connections.map(conn => {
+        const target = AIONEX_MODULES.find(m => m.name === conn);
+        const clickAttr = target ? `onclick="selectModule('${target.id}')"` : '';
+        return `<button ${clickAttr} class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/40 text-xs font-mono text-cyan-300 transition flex items-center gap-1">
+          <i data-lucide="arrow-right-left" class="w-3 h-3"></i>
+          <span>${conn}</span>
+        </button>`;
+      }).join('');
+
+      inspector.innerHTML = `
+        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <i data-lucide="${mod.icon}" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-mono text-cyan-400 uppercase">${mod.layerLabel}</div>
+              <h3 class="text-xl font-extrabold text-white">${mod.name}</h3>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            ONLINE
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-300 leading-relaxed mb-4">${mod.role}</p>
+
+        <!-- Ownership Value Highlight -->
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 mb-4">
+          <div class="text-[11px] font-mono uppercase text-amber-400 mb-0.5">Ownership & Wealth Leverage</div>
+          <div class="text-xs sm:text-sm font-medium text-amber-200">${mod.equityImpact}</div>
+        </div>
+
+        <!-- Data Flow Connections -->
+        <div class="mb-4">
+          <div class="text-xs font-mono text-slate-400 mb-2">CONNECTED DATA PIPELINES (Click to jump):</div>
+          <div class="flex flex-wrap gap-2">
+            ${connectionPills}
+          </div>
+        </div>
+
+        <!-- API & Latency Metadata -->
+        <div class="p-3 rounded-xl bg-[#060913] border border-white/10 font-mono text-xs flex items-center justify-between mb-5">
+          <span class="text-slate-300 truncate mr-2">${mod.endpoint}</span>
+          <span class="text-cyan-400 shrink-0">RTT: ${mod.latency}</span>
+        </div>
+
+        <!-- Simulated Execution Trigger -->
+        <button onclick="triggerModuleTest('${mod.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>Execute Simulated ${mod.name} Pulse</span>
+        </button>
+
+        <div id="inspector-exec-result" class="hidden mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-300"></div>
+      `;
+    }
+
+    function triggerModuleTest(moduleId) {
+      const mod = AIONEX_MODULES.find(m => m.id === moduleId);
+      const resultBox = document.getElementById('inspector-exec-result');
+      const hash = '0x' + Math.random().toString(16).substring(2, 10).toUpperCase();
+
+      resultBox.classList.remove('hidden');
+      resultBox.innerHTML = `✓ [${mod.name}] Executed in ${mod.latency} • Synced with ${mod.connections.length} modules • Proof Hash: ${hash}`;
+      showToast(`${mod.name} module executed cleanly (${mod.latency}).`, 'cyan');
+    }
+
+    // =========================================================================
+    // 3. OWNERSHIP VS. RENTING TIME INTERACTIVE CALCULATOR
+    // =========================================================================
+    function formatINR(num) {
+      if (num >= 10000000) {
+        return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+      } else if (num >= 100000) {
+        return '₹' + (num / 100000).toFixed(2) + ' L';
+      }
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function calculateOwnership() {
+      const hours = parseInt(document.getElementById('slider-hours').value, 10);
+      const leverage = parseInt(document.getElementById('slider-leverage').value, 10);
+      const assets = parseInt(document.getElementById('slider-assets').value, 10);
+
+      document.getElementById('val-hours').textContent = `${hours} hrs/mo`;
+      document.getElementById('val-leverage').textContent = `${leverage}%`;
+      document.getElementById('val-assets').textContent = `${assets} ${assets === 1 ? 'Asset' : 'Assets'}`;
+
+      // Linear hourly baseline (₹1,500/hr equivalent)
+      const annualRentIncome = hours * 12 * 1500;
+      const fiveYearRentTotal = annualRentIncome * 5;
+
+      // Compounding Sovereign Equity calculation
+      const yearlyEquityValues = [];
+      let cumulativeEquity = 0;
+      for (let yr = 1; yr <= 5; yr++) {
+        const assetYield = assets * 185000 * Math.pow(1.38, yr - 1);
+        const leverageBonus = annualRentIncome * (leverage / 100) * (1 + yr * 0.25);
+        cumulativeEquity += assetYield + leverageBonus;
+        yearlyEquityValues.push(cumulativeEquity);
+      }
+
+      const fiveYearEquityTotal = yearlyEquityValues[4];
+      const multiplier = (fiveYearEquityTotal / Math.max(fiveYearRentTotal, 1)).toFixed(1);
+      const hoursSavedPerYear = Math.round(hours * 12 * (leverage / 100));
+      const equityScore = Math.min(999, Math.round(320 + (leverage * 4.2) + (assets * 16)));
+
+      document.getElementById('out-equity-value').textContent = formatINR(fiveYearEquityTotal);
+      document.getElementById('out-multiplier').textContent = `+${multiplier}x vs. Renting Time`;
+      document.getElementById('out-hours-saved').textContent = `${hoursSavedPerYear.toLocaleString('en-IN')} hrs/yr`;
+      document.getElementById('out-score').textContent = `${equityScore} / 1000`;
+      document.getElementById('hero-equity-score').textContent = `${equityScore} / 1000`;
+
+      let rank = 'System Builder';
+      if (equityScore >= 850) rank = 'Sovereign Wealth Architect';
+      else if (equityScore >= 700) rank = 'Equity Compounder';
+      document.getElementById('out-tier-rank').textContent = rank;
+
+      // Render 5-Year Comparison Bars
+      const chartContainer = document.getElementById('wealth-chart-bars');
+      const maxVal = Math.max(fiveYearEquityTotal, fiveYearRentTotal, 1);
+
+      chartContainer.innerHTML = yearlyEquityValues.map((eqVal, idx) => {
+        const yr = idx + 1;
+        const rentVal = annualRentIncome * yr;
+        const eqHeight = Math.max(12, Math.round((eqVal / maxVal) * 100));
+        const rentHeight = Math.max(8, Math.round((rentVal / maxVal) * 100));
+
+        return `
+          <div class="flex items-end justify-center gap-1.5 h-full group relative">
+            <div style="height: ${rentHeight}%" class="w-3 sm:w-4 rounded-t-md bg-slate-600/80 transition-all duration-300" title="Rent Time Yr ${yr}: ${formatINR(rentVal)}"></div>
+            <div style="height: ${eqHeight}%" class="w-3.5 sm:w-5 rounded-t-md bg-gradient-to-t from-amber-500 to-yellow-300 shadow-md shadow-amber-500/20 transition-all duration-300" title="Own Equity Yr ${yr}: ${formatINR(eqVal)}"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE AIONEX OS LIVE COMMAND CONSOLE
+    // =========================================================================
+    const PRESET_SCENARIOS = {
+      'twin-health': {
+        prompt: 'SYNC_DIRECTIVE --modules="Digital Twin,Health Intelligence,AI Brain"',
+        logs: [
+          '[KERNEL] Mounting Health Intelligence stream (HRV: 78ms, Recovery: 92%)...',
+          '[DEEP LEARNING] Peak cognitive window detected: 08:30 AM – 12:30 PM IST.',
+          '[DIGITAL TWIN] Re-prioritizing 14 low-leverage emails to autonomous delegation queue.',
+          '[AI BRAIN] Locked 4-hour deep IP creation block for SaaS architecture.'
+        ],
+        modules: 'Health Intelligence → Deep Learning → Digital Twin → AI Brain',
+        summary: 'Biometric readiness is at 92%. Your Digital Twin has automatically deferred 14 routine operational tasks and protected a 4-hour high-focus sprint to build your core product asset.'
+      },
+      'vault-audit': {
+        prompt: 'AUDIT_SOVEREIGNTY --modules="Privacy Vault,Security Gateway,Blockchain Layer"',
+        logs: [
+          '[SECURITY GATEWAY] Scanning 11 active inter-module sockets... 0 anomalies.',
+          '[PRIVACY VAULT] Verifying AES-256-GCM + Zero-Knowledge local key shards... VALID.',
+          '[BLOCKCHAIN LAYER] Anchoring Knowledge Graph snapshot hash 0x9F4C...82E1 on-chain.',
+          '[TRUST ENGINE] IP provenance certificate minted to your sovereign wallet.'
+        ],
+        modules: 'Security Gateway → Privacy Vault → Blockchain Layer',
+        summary: 'Zero-Knowledge Privacy Vault integrity verified at 100%. Your proprietary Knowledge Graph and code assets are cryptographically timestamped on the Blockchain Layer with immutable authorship proof.'
+      },
+      'saas-forecast': {
+        prompt: 'PROJECT_EQUITY --modules="Knowledge Graph,Analytics Hub,LLM Engine"',
+        logs: [
+          '[KNOWLEDGE GRAPH] Indexing 3 active digital assets & recurring client workflows...',
+          '[ANALYTICS HUB] Computing current SaaS unit economics (Margin: 84.5%, Churn: 1.8%)...',
+          '[LLM ENGINE] Synthesizing 12-month ARR expansion & IP valuation trajectory...',
+          '[COMPLETE] Sovereign Equity Report generated.'
+        ],
+        modules: 'Knowledge Graph → Analytics Hub → LLM Engine',
+        summary: 'Projected 12-month ARR reaches ₹42.6 Lakhs at 84.5% gross margin. Converting your top 2 service workflows into automated AIONEX templates increases asset valuation by 3.2x.'
+      }
+    };
+
+    function appendConsoleLog(text, colorClass = 'text-slate-300') {
+      const logBox = document.getElementById('console-logs');
+      const line = document.createElement('div');
+      line.className = colorClass;
+      line.textContent = text;
+      logBox.appendChild(line);
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function executeCommandSequence(promptText, logSteps, modulesUsed, finalSummary) {
+      const statusPill = document.getElementById('console-status-pill');
+      statusPill.textContent = 'EXECUTING...';
+      statusPill.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 animate-pulse';
+
+      appendConsoleLog(`> ${promptText}`, 'text-cyan-400 font-bold mt-2');
+
+      logSteps.forEach((step, index) => {
+        setTimeout(() => {
+          appendConsoleLog(step, index === logSteps.length - 1 ? 'text-emerald-400' : 'text-slate-300');
+          if (index === logSteps.length - 1) {
+            statusPill.textContent = 'VERIFIED';
+            statusPill.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400';
+            document.getElementById('output-modules-used').textContent = `Modules: ${modulesUsed}`;
+            document.getElementById('output-summary-box').textContent = finalSummary;
+          }
+        }, (index + 1) * 320);
+      });
+    }
+
+    function runPresetCommand(key) {
+      const scenario = PRESET_SCENARIOS[key];
+      if (!scenario) return;
+      executeCommandSequence(scenario.prompt, scenario.logs, scenario.modules, scenario.summary);
+    }
+
+    function handleCustomCommand(e) {
+      e.preventDefault();
+      const input = document.getElementById('custom-cmd-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      input.value = '';
+      executeCommandSequence(
+        `EXEC_CUSTOM --directive="${query}"`,
+        [
+          `[AI BRAIN] Parsing intent: "${query}"...`,
+          '[KNOWLEDGE GRAPH] Retrieving relevant personal context & IP nodes...',
+          '[LLM ENGINE + DIGITAL TWIN] Drafting autonomous execution blueprint...',
+          '[PRIVACY VAULT] Output sealed under user-owned encryption keys.'
+        ],
+        'AI Brain → Knowledge Graph → Digital Twin → Privacy Vault',
+        `Directive "${query}" decomposed into 4 autonomous sub-tasks. Your Digital Twin is ready to execute workflow steps while preserving 100% IP ownership inside your Privacy Vault.`
+      );
+    }
+
+    function clearConsole() {
+      document.getElementById('console-logs').innerHTML = '<div class="text-cyan-400">[KERNEL] Buffer cleared. AIONEX OS standing by.</div>';
+    }
+
+    // =========================================================================
+    // 5. PRICING BILLING TOGGLE & UPI CHECKOUT MODAL
+    // =========================================================================
+    function setBillingCycle(cycle) {
+      currentBilling = cycle;
+      const monthlyBtn = document.getElementById('bill-monthly-btn');
+      const annualBtn = document.getElementById('bill-annual-btn');
+
+      if (cycle === 'monthly') {
+        monthlyBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition';
+        annualBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        document.getElementById('price-pro').textContent = '₹1,999';
+        document.getElementById('price-pro-note').textContent = 'Billed monthly • Instant UPI activation';
+        document.getElementById('price-ent').textContent = '₹9,999';
+        document.getElementById('price-ent-note').textContent = 'Billed monthly • GST Invoice included';
+      } else {
+        annualBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 transition';
+        monthlyBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        document.getElementById('price-pro').textContent = '₹1,599';
+        document.getElementById('price-pro-note').textContent = 'Billed ₹19,188/yr • Save ₹4,800';
+        document.getElementById('price-ent').textContent = '₹7,999';
+        document.getElementById('price-ent-note').textContent = 'Billed ₹95,988/yr • Save ₹24,000';
+      }
+    }
+
+    function openCheckoutModal(planName, price) {
+      selectedModalPlan = { name: planName, price };
+      const modal = document.getElementById('checkout-modal');
+      document.getElementById('modal-plan-title').textContent = `Activate ${planName}`;
+      document.getElementById('modal-plan-price').textContent = price === 0 ? '₹0 (Free Forever)' : `₹${price.toLocaleString('en-IN')}`;
+
+      const upiSection = document.getElementById('upi-payment-section');
+      const confirmBtnText = document.getElementById('modal-confirm-btn-text');
+
+      if (price === 0) {
+        upiSection.classList.add('hidden');
+        confirmBtnText.textContent = 'Activate Free Explorer Node';
+      } else {
+        upiSection.classList.remove('hidden');
+        confirmBtnText.textContent = `Verify UPI & Unlock ${planName}`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyUpiId() {
+      const text = document.getElementById('upi-id-text').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('UPI ID copied: aionex.os@okicici', 'cyan');
+    }
+
+    function confirmPlanActivation() {
+      closeCheckoutModal();
+      document.getElementById('current-tier-label').textContent = selectedModalPlan.name;
+      showToast(`AIONEX OS "${selectedModalPlan.name}" tier activated! All modules synced.`, 'amber');
+    }
+
+    // =========================================================================
+    // 6. TELEMETRY PULSE, TOASTS & MOBILE MENU
+    // =========================================================================
+    function pulseTelemetry() {
+      const syncVal = (99.1 + Math.random() * 0.8).toFixed(1);
+      document.getElementById('hero-twin-sync').textContent = `${syncVal}% SYNCED`;
+      showToast('All 11 AIONEX OS modules & Digital Twin synchronized.', 'cyan');
+    }
+
+    function showToast(message, theme = 'cyan') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = theme === 'amber' ? 'border-amber-400/50 text-amber-200' : 'border-cyan-400/50 text-cyan-200';
+
+      toast.className = `pointer-events-auto glass-card rounded-xl p-3.5 border ${borderClass} shadow-2xl text-xs sm:text-sm flex items-center justify-between gap-3 transition-all`;
+      toast.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full ${theme === 'amber' ? 'bg-amber-400' : 'bg-cyan-400'}"></span>
+          <span>${message}</span>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArchitecture();
+      calculateOwnership();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
